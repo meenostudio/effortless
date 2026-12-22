@@ -662,9 +662,13 @@ describe('footer text', () => {
 })
 
 describe('helpers', () => {
-  test('cacheSafe: effort may change on Opus 5.5 and Sonnet 5.5 only', () => {
+  test('cacheSafe: effort may change on Opus and Sonnet from 5.5 on', () => {
     expect(cacheSafe('claude-opus-5-5')).toBe(true)
     expect(cacheSafe('claude-sonnet-5-5[1m]')).toBe(true)
+    expect(cacheSafe('claude-opus-5-6')).toBe(true)
+    expect(cacheSafe('claude-opus-5-6[1m]')).toBe(true)
+    expect(cacheSafe('claude-sonnet-5-6')).toBe(true)
+    expect(cacheSafe('claude-sonnet-5-20260101')).toBe(false)
     expect(cacheSafe('claude-fable-5-1')).toBe(false)
     expect(cacheSafe('claude-opus-4-8')).toBe(false)
     expect(cacheSafe('claude-opus-5')).toBe(false)
